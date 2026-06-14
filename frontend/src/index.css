@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    border-color: #e5e7eb;
+  }
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  :root {
+    --sidebar-width: 260px;
+    --header-height: 64px;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary-600 hover:bg-primary-700
+           text-white font-medium rounded-xl transition-all duration-200 shadow-sm
+           hover:shadow-md active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white hover:bg-gray-50
+           text-gray-700 font-medium rounded-xl border border-gray-200 transition-all duration-200
+           shadow-sm hover:shadow-md active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-red-600 hover:bg-red-700
+           text-white font-medium rounded-xl transition-all duration-200 shadow-sm active:scale-95;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900
+           hover:bg-gray-100 font-medium rounded-xl transition-all duration-200 active:scale-95;
+  }
+  .input-field {
+    @apply w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-gray-900 placeholder-gray-400
+           focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+           transition-all duration-200 text-sm;
+  }
+  .card {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-card;
+  }
+  .card-hover {
+    @apply card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-300;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-blue   { @apply badge bg-blue-50 text-blue-700; }
+  .badge-green  { @apply badge bg-green-50 text-green-700; }
+  .badge-yellow { @apply badge bg-yellow-50 text-yellow-700; }
+  .badge-red    { @apply badge bg-red-50 text-red-700; }
+  .badge-gray   { @apply badge bg-gray-100 text-gray-600; }
+  .badge-purple { @apply badge bg-purple-50 text-purple-700; }
+
+  .stat-card {
+    @apply card p-6 flex flex-col gap-1;
+  }
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 text-gray-600 hover:text-primary-600 hover:bg-primary-50
+           rounded-xl transition-all duration-200 font-medium text-sm;
+  }
+  .sidebar-link.active {
+    @apply text-primary-600 bg-primary-50 font-semibold;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-gray-900 tracking-tight;
+  }
+  .section-title {
+    @apply text-lg font-semibold text-gray-900;
+  }
+  .label {
+    @apply block text-sm font-medium text-gray-700 mb-1.5;
+  }
+  .avatar {
+    @apply rounded-full object-cover bg-gray-100;
+  }
+  .divider {
+    @apply border-t border-gray-100 my-4;
+  }
+  .slot-btn {
+    @apply px-3 py-2 text-xs font-medium rounded-lg border transition-all duration-150;
+  }
+  .slot-available {
+    @apply slot-btn border-primary-200 text-primary-700 bg-primary-50 hover:bg-primary-100 hover:border-primary-400 cursor-pointer;
+  }
+  .slot-booked {
+    @apply slot-btn border-gray-100 text-gray-300 bg-gray-50 cursor-not-allowed;
+  }
+  .slot-selected {
+    @apply slot-btn border-primary-600 bg-primary-600 text-white cursor-pointer;
+  }
+  .slot-past {
+    @apply slot-btn border-gray-100 text-gray-300 bg-gray-50 cursor-not-allowed line-through;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-violet-600 bg-clip-text text-transparent;
+  }
+  .glass {
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.85);
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+
+.react-hot-toast { font-family: 'Inter', sans-serif !important; font-size: 14px !important; }
+
+.rdp-day_selected { background-color: #2563eb !important; }
+.rdp-day_today { font-weight: 700; color: #2563eb; }
